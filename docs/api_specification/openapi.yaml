@@ -1,0 +1,95 @@
+openapi: 3.0.3
+info:
+  title: Task Manager API
+  version: 1.0.0
+  description: Простой API для управления задачами
+
+servers:
+  - url: http://localhost:8080/api
+    description: Локальный сервер
+
+paths:
+  /tasks:
+    get:
+      summary: Получить список всех задач
+      responses:
+        '200':
+          description: Успешный ответ с массивом задач
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Task'
+
+    post:
+      summary: Создать новую задачу
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskInput'
+      responses:
+        '201':
+          description: Задача успешно создана
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+
+components:
+  schemas:
+    Status:
+      type: string
+      enum:
+        - TODO
+        - IN_PROGRESS
+        - DONE
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        email:
+          type: string
+      required:
+        - id
+        - username
+
+    Task:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          $ref: '#/components/schemas/Status'
+        assignee:
+          $ref: '#/components/schemas/User'
+      required:
+        - id
+        - title
+        - status
+
+    TaskInput:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          $ref: '#/components/schemas/Status'
+        assigneeId:
+          type: integer
+      required:
+        - title
+        - status
+
